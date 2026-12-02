@@ -61,6 +61,8 @@ The laptop itself can be replaced. What's harder to replace is everything you're
 </p>
 
 > Windows SmartScreen may warn about an unrecognised app because the installer isn't code-signed. Click **More info → Run anyway**.
+>
+> If **Smart App Control** is on, Windows blocks unsigned apps outright and there's no **Run anyway**. It's on by default on some new installs of Windows 11, and from version 26H2 you can turn it on or off at any time. To install UnplugLock, turn it off in **Windows Security → App & browser control → Smart App Control**, but only if you're comfortable doing that.
 
 UnplugLock installs to `%LOCALAPPDATA%\Programs\UnplugLock` and appears in **Settings → Apps**, where you can uninstall it. Uninstalling removes the program, its shortcuts, its startup entry and all of its settings.
 
@@ -134,6 +136,7 @@ UnplugLock is a deterrent, not a security boundary.
 - The password, process guard and settings protection make UnplugLock hard to switch off casually, but not impossible. On an account with admin rights, Task Manager can end the processes (the guard restarts them), and someone who knows exactly what to do can stop both processes and change the settings. No ordinary app can stop an administrator.
 - It only protects you while you're signed in and the laptop is plugged in. Your Windows sign-in is what actually keeps people out, so use a strong password or PIN. With no sign-in at all, the lock screen doesn't stop anyone.
 - If the laptop is asleep when it's unplugged, UnplugLock locks when it wakes up.
+- UnplugLock trusts what Windows reports about the charger. Some laptops, sometimes after a Windows or firmware update, briefly report running on battery while the charger is still plugged in. With the lock delay set to instant, that locks you out for no reason. If it happens to you, set a lock delay of 1 or 3 seconds. A blip that short is then ignored.
 
 ## Building from source
 
